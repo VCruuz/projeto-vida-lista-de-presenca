@@ -13,12 +13,12 @@
 // ============================================================
 
 export const FIREBASE_CONFIG = {
-  apiKey: "COLE_AQUI",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyBvlgMF_WS-LxJlw8ftU6AQLKH_8qyHxIU",
+  authDomain: "projeto-vida-acbd7.firebaseapp.com",
+  projectId: "projeto-vida-acbd7",
+  storageBucket: "projeto-vida-acbd7.firebasestorage.app",
+  messagingSenderId: "364463822414",
+  appId: "1:364463822414:web:e0c18799575d25be1c151f",
 };
 
 // "UID do usuário" de quem é ADM (copie em Firebase > Authentication >
