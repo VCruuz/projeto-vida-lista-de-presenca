@@ -6,7 +6,7 @@ service cloud.firestore {
     // Para mais de um ADM: ['uid1', 'uid2']
     function ehAdm() {
       return request.auth != null
-        && request.auth.uid in ['COLE_O_UID_AQUI'];
+        && request.auth.uid in ['097u7yJiEnX2JIM9A1U9S5PjsVB2'];
     }
 
     match /listas/{id} {
