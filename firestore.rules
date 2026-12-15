@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // TROQUE pelo e-mail do ADM (o mesmo do js/config.js).
+    // Para mais de um ADM: ['email1@gmail.com', 'email2@gmail.com']
+    function ehAdm() {
+      return request.auth != null
+        && request.auth.token.email in ['SEU_EMAIL_ADM@gmail.com'];
+    }
+
+    match /listas/{id} {
+      // Todo mundo pode ver a lista.
+      allow read: if true;
+
+      // Só o ADM cria/apaga e muda hospital, data, vagas e status.
+      allow create, delete: if ehAdm();
+
+      // Qualquer pessoa pode se inscrever/desistir, mas só com a lista ABERTA
+      // e sem mexer nos dados que são do ADM.
+      allow update: if ehAdm() || (
+        resource.data.status == 'aberta'
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['vou', 'naoVou', 'espera', 'atualizadoEm'])
+      );
+    }
+  }
+}

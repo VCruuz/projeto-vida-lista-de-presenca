@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Projeto Vida — Lista de Presença</title>
+  <meta name="theme-color" content="#02F5F1" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bolhas" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topo">
+    <div class="topo-marca">
+      <img src="assets/logo.png" alt="Projeto Vida" class="logo" />
+      <div>
+        <h1>Lista de Presença</h1>
+        <p>Música e esperança nos hospitais 💙</p>
+      </div>
+    </div>
+    <button id="btnAdm" class="btn btn-fantasma btn-peq" type="button">⚙️ <span>Área do ADM</span></button>
+  </header>
+
+  <div id="avisoDemo" class="aviso-demo" hidden>
+    🧪 <b>Modo demonstração:</b> os dados ficam só neste navegador. Veja o <b>README</b> para colocar no ar com o grupo.
+    (Senha do ADM na demonstração: <code>vida123</code>)
+  </div>
+
+  <main class="conteudo">
+    <!-- ================= PAINEL DO ADM ================= -->
+    <section id="painelAdm" class="card card-adm" hidden>
+      <div class="card-cab">
+        <h2>🛠️ Painel do ADM</h2>
+        <button id="btnSair" class="btn btn-fantasma btn-peq" type="button">Sair</button>
+      </div>
+
+      <!-- Lançar a primeira lista -->
+      <div id="admLancar" hidden>
+        <p class="dica">Antes de liberar as inscrições, preencha os dados da visita:</p>
+        <form id="formLancar" class="form-grade">
+          <label>🏥 Hospital<input name="hospital" required maxlength="80" placeholder="Ex.: Hospital Santa Casa" /></label>
+          <label>📅 Data<input name="data" type="date" required /></label>
+          <label>⏰ Horário <small>(opcional)</small><input name="horario" type="time" /></label>
+          <label>👥 Vagas<input name="vagas" type="number" min="1" max="200" required placeholder="Ex.: 12 ou 30" /></label>
+          <div class="atalhos-vagas">Atalhos: <button type="button" data-vagas="12">12</button><button type="button" data-vagas="20">20</button><button type="button" data-vagas="30">30</button></div>
+          <button class="btn btn-primario btn-largo" type="submit">🚀 Lançar lista</button>
+        </form>
+      </div>
+
+      <!-- Gerenciar lista existente -->
+      <div id="admGerenciar" hidden>
+        <div class="adm-status">Status: <span id="admStatus" class="chip"></span></div>
+        <form id="formEditar" class="form-grade">
+          <label>🏥 Hospital<input name="hospital" required maxlength="80" /></label>
+          <label>📅 Data<input name="data" type="date" required /></label>
+          <label>⏰ Horário <small>(opcional)</small><input name="horario" type="time" /></label>
+          <label>👥 Vagas<input name="vagas" type="number" min="1" max="200" required /></label>
+          <div class="atalhos-vagas">Atalhos: <button type="button" data-vagas="12">12</button><button type="button" data-vagas="20">20</button><button type="button" data-vagas="30">30</button></div>
+          <button class="btn btn-primario btn-largo" type="submit">💾 Salvar alterações</button>
+        </form>
+        <div class="adm-acoes">
+          <button id="btnFechar" class="btn btn-aviso" type="button">🔒 Fechar lista</button>
+          <button id="btnReabrir" class="btn btn-primario" type="button" hidden>🔓 Reabrir lista</button>
+          <button id="btnResetar" class="btn btn-perigo" type="button">🔄 Resetar para novo dia</button>
+        </div>
+        <p class="dica">Como ADM, você vê um <b>✕</b> ao lado de cada nome para remover ou tirar a pessoa da lista.</p>
+      </div>
+    </section>
+
+    <!-- ================= RESUMO / VAGAS ================= -->
+    <section id="resumo" class="card card-resumo">
+      <div class="resumo-info">
+        <span id="chipStatus" class="chip"></span>
+        <h2 id="resHospital">Carregando…</h2>
+        <p id="resData" class="res-data"></p>
+      </div>
+      <div class="vagas-box">
+        <div class="vagas-numero"><span id="vagasFaltam">–</span></div>
+        <div id="vagasTexto" class="vagas-texto">vagas restantes</div>
+        <div class="barra"><div id="barraFill" class="barra-fill"></div></div>
+        <div id="vagasDetalhe" class="vagas-detalhe"></div>
+      </div>
+    </section>
+
+    <!-- ================= INSCRIÇÃO ================= -->
+    <section id="inscricao" class="card">
+      <h2>✋ Marque sua presença</h2>
+      <form id="formInscricao" class="inscricao" autocomplete="on">
+        <label class="campo-nome">Seu nome
+          <input id="inputNome" name="nome" maxlength="40" placeholder="Digite seu nome" autocomplete="name" />
+        </label>
+        <div class="botoes-inscricao">
+          <button class="btn btn-vou" type="submit" data-tipo="vou">✅ Eu vou</button>
+          <button class="btn btn-naovou" type="submit" data-tipo="naoVou">❌ Não vou</button>
+        </div>
+      </form>
+      <p id="avisoCheio" class="dica" hidden>⚠️ A lista está cheia: quem marcar “Eu vou” entra na <b>espera</b> e sobe automaticamente se alguém desistir.</p>
+    </section>
+
+    <section id="msgFechada" class="card card-fechada" hidden></section>
+
+    <!-- ================= LISTAS ================= -->
+    <section id="listas" class="listas">
+      <article class="card lista lista-vou">
+        <h3>✅ Vão <span id="contVou" class="contador"></span></h3>
+        <ol id="listaVou"></ol>
+      </article>
+      <article class="card lista lista-espera">
+        <h3>⏳ Espera <span id="contEspera" class="contador"></span></h3>
+        <ol id="listaEspera"></ol>
+      </article>
+      <article class="card lista lista-naovou">
+        <h3>❌ Não vão <span id="contNaoVou" class="contador"></span></h3>
+        <ul id="listaNaoVou"></ul>
+      </article>
+    </section>
+
+    <!-- ================= WHATSAPP ================= -->
+    <section id="whatsapp" class="card card-whats">
+      <div class="card-cab">
+        <h2>📲 Enviar para o WhatsApp</h2>
+      </div>
+      <pre id="textoWhats" class="texto-whats"></pre>
+      <div class="whats-acoes">
+        <button id="btnCopiar" class="btn btn-fantasma" type="button">📋 Copiar texto</button>
+        <button id="btnWhats" class="btn btn-whats" type="button">💬 Abrir no WhatsApp</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">Feito com 💙 para o Projeto Vida</footer>
+
+  <!-- ================= MODAIS ================= -->
+  <dialog id="modalLogin" class="modal">
+    <form id="formLogin" method="dialog">
+      <h2>🔐 Entrar como ADM</h2>
+      <label id="campoEmail">E-mail<input name="email" type="email" autocomplete="username" /></label>
+      <label>Senha<input name="senha" type="password" required autocomplete="current-password" /></label>
+      <p id="erroLogin" class="erro" hidden></p>
+      <div class="modal-acoes">
+        <button class="btn btn-fantasma" type="button" data-fechar>Cancelar</button>
+        <button class="btn btn-primario" type="submit" value="ok">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modalReset" class="modal">
+    <form id="formReset">
+      <h2>🔄 Nova lista (novo dia)</h2>
+      <p class="dica">Isso <b>apaga todos os nomes</b> da lista atual. Informe os dados da <b>próxima</b> visita:</p>
+      <label>🏥 Novo hospital<input name="hospital" required maxlength="80" placeholder="Nome do hospital" /></label>
+      <label>📅 Nova data<input name="data" type="date" required /></label>
+      <label>⏰ Horário <small>(opcional)</small><input name="horario" type="time" /></label>
+      <label>👥 Quantidade de vagas<input name="vagas" type="number" min="1" max="200" required placeholder="Ex.: 12 ou 30" /></label>
+      <div class="atalhos-vagas">Atalhos: <button type="button" data-vagas="12">12</button><button type="button" data-vagas="20">20</button><button type="button" data-vagas="30">30</button></div>
+      <p class="erro" id="erroReset" hidden></p>
+      <div class="modal-acoes">
+        <button class="btn btn-fantasma" type="button" data-fechar>Cancelar</button>
+        <button class="btn btn-perigo" type="submit">Apagar e abrir nova lista</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modalConfirmar" class="modal">
+    <form method="dialog">
+      <h2 id="confTitulo"></h2>
+      <p id="confTexto"></p>
+      <div class="modal-acoes">
+        <button class="btn btn-fantasma" value="nao">Cancelar</button>
+        <button id="confOk" class="btn btn-primario" value="sim">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
