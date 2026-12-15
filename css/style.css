@@ -102,7 +102,7 @@ body {
 .chip-preparando { color: #93370d; background: #fef0c7; }
 
 /* Botões */
-.btn {
+.btn { text-decoration: none;
   font: inherit; font-weight: 800; border: none; cursor: pointer; border-radius: 14px;
   padding: 12px 18px; font-size: 1rem; transition: transform 0.12s, box-shadow 0.2s, filter 0.2s;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;

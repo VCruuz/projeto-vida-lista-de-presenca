@@ -167,7 +167,11 @@ function render() {
 
   // WhatsApp
   $("whatsapp").hidden = preparando;
-  if (!preparando) $("textoWhats").textContent = L.textoWhatsApp(s, NOME_GRUPO);
+  if (!preparando) {
+    const txt = L.textoWhatsApp(s, NOME_GRUPO);
+    $("textoWhats").textContent = txt;
+    $("btnWhats").href = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+  }
 
   // ADM
   $("painelAdm").hidden = !ehAdm;
@@ -287,10 +291,6 @@ function ligarEventos() {
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy");
     }
     toast("Texto copiado! Agora é só colar no grupo 📋");
-  };
-  $("btnWhats").onclick = () => {
-    const txt = L.textoWhatsApp(estado, NOME_GRUPO);
-    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
   };
 }
 

@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projeto Vida — Lista de Presença</title>
+  <meta name="claude:search" content="Lista de presença para visitas musicais a hospitais. Participantes marcam Eu vou ou Não vou, com lista de espera automática e contador de vagas. Painel do ADM para definir hospital, data e vagas, fechar e resetar a lista, e copiar o resultado para o WhatsApp. Visual azul-turquesa." />
   <meta name="theme-color" content="#02F5F1" />
   <link rel="icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -127,7 +128,7 @@
       <pre id="textoWhats" class="texto-whats"></pre>
       <div class="whats-acoes">
         <button id="btnCopiar" class="btn btn-fantasma" type="button">📋 Copiar texto</button>
-        <button id="btnWhats" class="btn btn-whats" type="button">💬 Abrir no WhatsApp</button>
+        <a id="btnWhats" class="btn btn-whats" href="https://wa.me/" target="_blank" rel="noopener">💬 Abrir no WhatsApp</a>
       </div>
     </section>
   </main>
