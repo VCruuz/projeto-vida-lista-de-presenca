@@ -21,9 +21,10 @@ export const FIREBASE_CONFIG = {
   appId: "",
 };
 
-// E-mail(s) de quem é ADM (o mesmo e-mail cadastrado no Firebase
-// Authentication). Precisa ser igual ao que está no firestore.rules.
-export const ADMIN_EMAILS = ["SEU_EMAIL_ADM@gmail.com"];
+// "UID do usuário" de quem é ADM (copie em Firebase > Authentication >
+// Usuários, coluna "UID do usuário"). Precisa ser igual ao do firestore.rules.
+// Usamos o UID (e não o e-mail) para o seu e-mail não ficar público no site.
+export const ADMIN_UIDS = ["COLE_O_UID_AQUI"];
 
 // Senha do ADM usada SOMENTE no modo demonstração.
 export const SENHA_DEMO = "vida123";

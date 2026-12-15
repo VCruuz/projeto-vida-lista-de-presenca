@@ -2,11 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // TROQUE pelo e-mail do ADM (o mesmo do js/config.js).
-    // Para mais de um ADM: ['email1@gmail.com', 'email2@gmail.com']
+    // TROQUE pelo UID do ADM (o mesmo do js/config.js).
+    // Para mais de um ADM: ['uid1', 'uid2']
     function ehAdm() {
       return request.auth != null
-        && request.auth.token.email in ['SEU_EMAIL_ADM@gmail.com'];
+        && request.auth.uid in ['COLE_O_UID_AQUI'];
     }
 
     match /listas/{id} {

@@ -20,13 +20,13 @@ contador de vagas, painel do ADM e envio da lista para o WhatsApp.
 
 ### 1. Entrar como ADM
 - Toque no botão **⚙️ Área do ADM** (canto superior direito).
-- Digite seu e-mail e senha de ADM e toque em **Entrar**.
+- Digite seu e-mail e senha de ADM (os do Firebase) e toque em **Entrar**.
 - O **Painel do ADM** (borda tracejada) aparece no topo da página. Só você vê esse painel.
 
 ### 2. Lançar a lista (primeira vez)
 Antes de liberar as inscrições, o painel pede **obrigatoriamente**:
 - 🏥 **Hospital** — ex.: “Hospital Santa Casa”
-- 📅 **Data** da visita
+- 📅 **Data** da visita (não dá para escolher um dia que já passou)
 - 👥 **Vagas** — digite o número ou toque nos atalhos **12**, **20** ou **30**
 - ⏰ Horário (opcional)
 
@@ -78,58 +78,43 @@ Depois acesse `http://localhost:8000`.
 
 ---
 
-## 🚀 Colocando no ar para o grupo (grátis, com Firebase)
+## 🚀 Colocando no ar para o grupo (grátis, com Firebase + GitHub Pages)
 
-Para todo mundo ver **a mesma lista**, ela precisa ficar guardada na internet. Vamos usar o
-**Firebase** (do Google), que é gratuito para este uso.
+Para todo mundo ver **a mesma lista**, ela precisa ficar guardada na internet. O **Firebase** (do Google)
+guarda a lista de graça, e o **GitHub Pages** hospeda o site de graça.
 
-### Passo 1 — Criar o projeto
+### Passo 1: Criar o projeto no Firebase
 1. Acesse **console.firebase.google.com** e entre com sua conta Google.
-2. **Criar projeto** → nome “projeto-vida” → pode desativar o Google Analytics → **Criar**.
+2. Clique em **Criar projeto**, dê o nome “projeto-vida” (pode desativar o Google Analytics) e confirme.
 
-### Passo 2 — Criar o banco de dados
-1. No menu: **Criação → Firestore Database → Criar banco de dados**.
-2. Escolha a localização `southamerica-east1 (São Paulo)` → **modo de produção** → **Criar**.
-3. Abra a aba **Regras**, apague tudo e cole o conteúdo do arquivo `firestore.rules` deste projeto.
-4. **Troque `SEU_EMAIL_ADM@gmail.com` pelo seu e-mail** e clique em **Publicar**.
+### Passo 2: Criar o login do ADM
+1. No menu, vá em **Criação → Authentication → Vamos começar**.
+2. Em **Método de login**, ative **E-mail/senha** e salve.
+3. Na aba **Usuários**, clique em **Adicionar usuário** e cadastre seu e-mail e uma senha forte.
+4. Copie o **UID do usuário** que aparece na tabela (um código parecido com `a1B2c3D4...`).
 
-### Passo 3 — Criar o login do ADM
-1. Menu **Criação → Authentication → Vamos começar**.
-2. Em **Método de login**, ative **E-mail/senha**.
-3. Na aba **Usuários → Adicionar usuário**: coloque seu e-mail e uma senha forte.
-   (Para ter mais de um ADM, adicione outros usuários e coloque os e-mails nas regras e no `config.js`.)
+### Passo 3: Criar o banco de dados
+1. No menu, vá em **Criação → Firestore Database → Criar banco de dados**.
+2. Escolha a localização `southamerica-east1 (São Paulo)` e o **modo de produção**.
+3. Abra a aba **Regras**, apague tudo e cole o conteúdo do arquivo `firestore.rules`.
+4. **Troque `COLE_O_UID_AQUI` pelo UID** do Passo 2 e clique em **Publicar**.
 
-### Passo 4 — Ligar o site ao Firebase
-1. Em **⚙️ Configurações do projeto → Seus apps**, clique no ícone **`</>`** (Web), dê um nome e registre.
+### Passo 4: Ligar o site ao Firebase
+1. Em **⚙️ Configurações do projeto → Seus apps**, clique no ícone **`</>`** (Web), dê um nome e registre o app.
 2. O Firebase mostra um bloco `firebaseConfig = { apiKey: ..., ... }`.
-3. Abra `js/config.js` e cole esses valores dentro de `FIREBASE_CONFIG`.
-4. No mesmo arquivo, troque `SEU_EMAIL_ADM@gmail.com` pelo seu e-mail em `ADMIN_EMAILS`.
+3. No arquivo `js/config.js`, cole esses valores em `FIREBASE_CONFIG` e coloque o UID em `ADMIN_UIDS`.
 
-> Esses dados do `firebaseConfig` não são secretos: quem protege a lista são as **regras** do Passo 2.
+> Os dados do `firebaseConfig` e o UID **não são secretos** (aparecem em qualquer site feito com Firebase).
+> Quem protege a lista são as **regras** do Passo 3. Nunca coloque sua **senha** em nenhum arquivo.
 
-### Passo 5 — Publicar o site
-**Opção A — Firebase Hosting** (recomendado; funciona mesmo com repositório privado):
+### Passo 5: Publicar o site (GitHub Pages)
+1. No GitHub, abra o repositório e vá em **Settings → Pages**.
+2. Em **Build and deployment**, escolha **Deploy from a branch**, selecione a branch do projeto e a pasta **`/ (root)`**, e clique em **Save**.
+3. Em 1 ou 2 minutos aparece o link (ex.: `https://SEU-USUARIO.github.io/Sistema-Hospitais/`). É esse link que você manda no grupo.
 
-```bash
-npm install -g firebase-tools
-```
-
-```bash
-firebase login
-```
-
-```bash
-firebase use --add
-```
-
-```bash
-firebase deploy
-```
-
-O terminal mostra o link (ex.: `https://projeto-vida.web.app`). É esse link que você manda no grupo.
-
-**Opção B — GitHub Pages**: no GitHub, vá em **Settings → Pages**, escolha a branch e a pasta `/ (root)`.
-(Repositório privado só tem Pages em plano pago; nesse caso use a opção A.)
+### Passo 6: Liberar o domínio no Firebase
+Para o login do ADM funcionar no link do GitHub, vá em **Authentication → Configurações → Domínios autorizados**,
+clique em **Adicionar domínio** e coloque `SEU-USUARIO.github.io`.
 
 ---
 
@@ -139,9 +124,10 @@ O terminal mostra o link (ex.: `https://projeto-vida.web.app`). É esse link que
 |---|---|
 | `index.html` | A página |
 | `css/style.css` | Visual (cores do Projeto Vida) |
-| `js/config.js` | **Onde você cola a configuração do Firebase e o e-mail do ADM** |
+| `js/config.js` | **Onde você cola a configuração do Firebase e o UID do ADM** |
 | `js/logica.js` | Regras da lista (vagas, espera, desistência, texto do WhatsApp) |
 | `js/store.js` | Salvar/ler a lista (Firebase ou modo demonstração) |
 | `js/app.js` | Telas e botões |
 | `firestore.rules` | Segurança do banco de dados |
+| `firebase.json` | Usado só se publicar pelo Firebase Hosting (opcional) |
 | `assets/logo.png` | Logo |

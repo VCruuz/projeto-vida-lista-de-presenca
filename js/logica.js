@@ -123,18 +123,27 @@ export function remover(s, id) {
   throw new Error("Pessoa não encontrada.");
 }
 
-export function validarDados({ hospital, data, vagas }) {
+/** Data de hoje no fuso do aparelho, no formato AAAA-MM-DD. */
+export function hojeISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function validarDados({ hospital, data, vagas }, dataAtual = null) {
   hospital = String(hospital || "").trim();
   vagas = parseInt(vagas, 10);
   if (hospital.length < 2) throw new Error("Informe o nome do hospital.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data || ""))) throw new Error("Informe a data.");
+  // Não deixa marcar visita em dia que já passou (mantém a data atual da lista se ela não foi mudada).
+  if (data < hojeISO() && data !== dataAtual)
+    throw new Error(`Essa data já passou. Escolha hoje (${formatarData(hojeISO(), false)}) ou uma data futura.`);
   if (!Number.isFinite(vagas) || vagas < 1 || vagas > 200) throw new Error("Informe a quantidade de vagas (de 1 a 200).");
   return { hospital: hospital.slice(0, 80), data, vagas };
 }
 
 /** ADM: altera hospital / data / horário / vagas da lista atual. */
 export function editarDados(s, dados) {
-  const v = validarDados(dados);
+  const v = validarDados(dados, s.data);
   Object.assign(s, v, { horario: String(dados.horario || "").slice(0, 20) });
   const promovidos = ajustarVagas(s);
   let msg = "Dados atualizados!";

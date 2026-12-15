@@ -1,5 +1,5 @@
 // Onde a lista fica guardada: Firebase (modo real, compartilhado) ou navegador (modo demonstração).
-import { FIREBASE_CONFIG, ADMIN_EMAILS, SENHA_DEMO } from "./config.js";
+import { FIREBASE_CONFIG, ADMIN_UIDS, SENHA_DEMO } from "./config.js";
 import { estadoInicial } from "./logica.js";
 
 export const modoDemo = !FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith("COLE");
@@ -56,7 +56,6 @@ async function storeFirebase() {
   const db = getFirestore(app);
   const auth = getAuth(app);
   const ref = doc(db, "listas", "atual");
-  const emailsAdm = ADMIN_EMAILS.map((e) => e.toLowerCase());
 
   const traduzir = (e) => {
     const c = e?.code || "";
@@ -87,12 +86,12 @@ async function storeFirebase() {
       return msg;
     },
     aoMudarLogin(cb) {
-      onAuthStateChanged(auth, (u) => cb(!!u && emailsAdm.includes((u.email || "").toLowerCase())));
+      onAuthStateChanged(auth, (u) => cb(!!u && ADMIN_UIDS.includes(u.uid)));
     },
     async entrar(email, senha) {
       try {
         const { user } = await signInWithEmailAndPassword(auth, email.trim(), senha);
-        if (!emailsAdm.includes((user.email || "").toLowerCase())) {
+        if (!ADMIN_UIDS.includes(user.uid)) {
           await signOut(auth);
           throw new Error("Este e-mail não está cadastrado como ADM.");
         }

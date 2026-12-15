@@ -297,6 +297,14 @@ function ligarEventos() {
 // ---------------- início ----------------
 (async function iniciar() {
   $("avisoDemo").hidden = !modoDemo;
+  // O calendário não deixa escolher dias que já passaram.
+  const marcarMinimo = () => document.querySelectorAll('input[type="date"]').forEach((i) => {
+    const hoje = L.hojeISO();
+    // Na edição, se a lista atual já é de um dia passado, deixa salvar mantendo a mesma data.
+    i.min = i.form?.id === "formEditar" && estado.data && estado.data < hoje ? estado.data : hoje;
+  });
+  marcarMinimo();
+  document.addEventListener("focusin", (e) => e.target.type === "date" && marcarMinimo());
   ligarEventos();
   try {
     store = await criarStore();
