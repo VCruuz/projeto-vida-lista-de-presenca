@@ -24,7 +24,7 @@ export const FIREBASE_CONFIG = {
 // "UID do usuário" de quem é ADM (copie em Firebase > Authentication >
 // Usuários, coluna "UID do usuário"). Precisa ser igual ao do firestore.rules.
 // Usamos o UID (e não o e-mail) para o seu e-mail não ficar público no site.
-export const ADMIN_UIDS = ["097u7yJiEnX2JIM9A1U9S5PjsVB2"];
+export const ADMIN_UIDS = ["097u7yJiEnX2JIM9A1U9S5PjsVB2", "kfOnof4halPlRDeS3aGwuydGlVt2"];
 
 // Senha do ADM usada SOMENTE no modo demonstração.
 export const SENHA_DEMO = "vida123";
